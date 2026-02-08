@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Swap {
+  id            String   @id @default(cuid())
+  userWallet    String
+  sourceChain   String
+  sourceToken   String
+  sourceAmount  String
+  destChain     String
+  destToken     String
+  destAmount    String
+  provider      String
+  feeAmount     String
+  feeToken      String
+  txHash        String   @default("")
+  status        String   @default("pending")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userWallet])
+  @@index([status])
+}
